@@ -7,19 +7,18 @@ RUN apt-get update && \
 
 WORKDIR /examen3
 
+# Copier et compiler Marina
 COPY marina/ ./marina/
 WORKDIR /examen3/marina
-
-# Nettoyer d'éventuels anciens artefacts et reconstruire
 RUN rm -f *.cmo *.cmi *.cmx *.o marina || true
 RUN make
-
 RUN ls -l && find . -maxdepth 1 -type f -executable
 
 WORKDIR /examen3
 
 COPY API/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
 COPY API/api.py .
 RUN chmod +x ./marina/marina
 ENV MARINA_BIN=./marina/marina
